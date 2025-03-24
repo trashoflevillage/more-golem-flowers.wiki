@@ -27,10 +27,11 @@ This method takes two parameters: The identifier for your golem's type, and a Go
 
 Below is how the Eyeblossom golem's texture is registered:
 ```java
-        register(Identifier.of("biome_golems", "eyeblossom"), (type, renderState) -> {
-            if (((IronGolemRenderStateMixinAccess)renderState).isNight()) {
-                return Identifier.of(BiomeGolems.MOD_ID, "textures/entity/iron_golem/open_eyeblossom.png"); // Notice how this contains the full path to the texture as well as the file extension.
-            }
-            return Identifier.of(BiomeGolems.MOD_ID, "textures/entity/iron_golem/closed_eyeblossom.png");
-        });
+register(Identifier.of("biome_golems", "eyeblossom"), (type, renderState) -> {
+    if (((IronGolemRenderStateMixinAccess)renderState).isNight()) {
+        // Notice how this contains the full path to the texture as well as the file extension.
+        return Identifier.of(BiomeGolems.MOD_ID, "textures/entity/iron_golem/open_eyeblossom.png");
+    }
+    return Identifier.of(BiomeGolems.MOD_ID, "textures/entity/iron_golem/closed_eyeblossom.png");
+});
 ```
